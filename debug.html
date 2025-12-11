@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug - Pixel Quest</title>
+    <style>
+        body {
+            font-family: monospace;
+            background: #1a1a1a;
+            color: #0f0;
+            padding: 20px;
+        }
+        .section {
+            border: 1px solid #0f0;
+            padding: 15px;
+            margin: 10px 0;
+        }
+        .error { color: #f00; }
+        .success { color: #0f0; }
+        .warning { color: #ff0; }
+        button {
+            background: #0f0;
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #0ff;
+        }
+        #output {
+            white-space: pre-wrap;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🐛 Debug do Pixel Quest</h1>
+    
+    <div class="section">
+        <h2>1. Verificar Carregamento de Scripts</h2>
+        <button onclick="checkScripts()">Verificar Scripts</button>
+        <div id="scripts-output"></div>
+    </div>
+    
+    <div class="section">
+        <h2>2. Verificar Dados</h2>
+        <button onclick="checkData()">Verificar Dados</button>
+        <div id="data-output"></div>
+    </div>
+    
+    <div class="section">
+        <h2>3. Verificar Imagens</h2>
+        <button onclick="checkImages()">Verificar Imagens</button>
+        <div id="images-output"></div>
+    </div>
+    
+    <div class="section">
+        <h2>4. Testar Seleção de Classe</h2>
+        <button onclick="testClassSelection()">Testar Seleção</button>
+        <div id="class-output"></div>
+    </div>
+    
+    <div class="section">
+        <h2>5. Console Log</h2>
+        <div id="output"></div>
+    </div>
+    
+    <!-- Scripts do jogo -->
+    <script src="data/image_mapping.js"></script>
+    <script src="data/skills.js"></script>
+    <script src="data/classes_data.js"></script>
+    <script src="data/mobs_data.js"></script>
+    <script src="data/items_data.js"></script>
+    <script src="data/maps_data.js"></script>
+    <script src="utils/helpers.js"></script>
+    <script src="js/classes.js"></script>
+    
+    <script>
+        // Capturar console.log
+        const originalLog = console.log;
+        const outputDiv = document.getElementById('output');
+        
+        console.log = function(...args) {
+            originalLog.apply(console, args);
+            outputDiv.innerHTML += args.join(' ') + '\n';
+            outputDiv.scrollTop = outputDiv.scrollHeight;
+        };
+        
+        const originalError = console.error;
+        console.error = function(...args) {
+            originalError.apply(console, args);
+            outputDiv.innerHTML += '<span class="error">❌ ' + args.join(' ') + '</span>\n';
+            outputDiv.scrollTop = outputDiv.scrollHeight;
+        };
+        
+        function checkScripts() {
+            const out = document.getElementById('scripts-output');
+            let html = '';
+            
+            const checks = [
+                { name: 'IMAGE_PATHS', obj: typeof IMAGE_PATHS !== 'undefined' },
+                { name: 'SKILLS', obj: typeof SKILLS !== 'undefined' },
+                { name: 'CLASSES_DATA', obj: typeof CLASSES_DATA !== 'undefined' },
+                { name: 'MOBS_DATA', obj: typeof MOBS_DATA !== 'undefined' },
+                { name: 'ITEMS_DATA', obj: typeof ITEMS_DATA !== 'undefined' },
+                { name: 'MAPS_DATA', obj: typeof MAPS_DATA !== 'undefined' },
+                { name: 'Player class', obj: typeof Player !== 'undefined' },
+                { name: 'Mob class', obj: typeof Mob !== 'undefined' }
+            ];
+            
+            checks.forEach(check => {
+                html += `<div class="${check.obj ? 'success' : 'error'}">${check.obj ? '✅' : '❌'} ${check.name}</div>`;
+            });
+            
+            out.innerHTML = html;
+        }
+        
+        function checkData() {
+            const out = document.getElementById('data-output');
+            let html = '';
+            
+            if (typeof CLASSES_DATA !== 'undefined') {
+                html += '<h3 class="success">Classes disponíveis:</h3>';
+                Object.keys(CLASSES_DATA).forEach(id => {
+                    html += `<div>- ${id}: ${CLASSES_DATA[id].name}</div>`;
+                });
+            }
+            
+            if (typeof IMAGE_PATHS !== 'undefined') {
+                html += '<h3 class="success">Caminhos de imagens:</h3>';
+                html += `<div>Classes: ${Object.keys(IMAGE_PATHS.classes).length} imagens</div>`;
+                html += `<div>Enemies: ${Object.keys(IMAGE_PATHS.enemies).length} imagens</div>`;
+                html += `<div>Backgrounds: ${Object.keys(IMAGE_PATHS.battlegrounds).length} imagens</div>`;
+            }
+            
+            out.innerHTML = html;
+        }
+        
+        function checkImages() {
+            const out = document.getElementById('images-output');
+            let html = '<h3>Testando carregamento de imagens:</h3>';
+            
+            if (typeof IMAGE_PATHS !== 'undefined' && IMAGE_PATHS.classes) {
+                Object.keys(IMAGE_PATHS.classes).forEach(classId => {
+                    const path = IMAGE_PATHS.classes[classId];
+                    html += `<div><img src="${path}" style="width:50px;height:50px;image-rendering:pixelated;" 
+                              onerror="this.nextElementSibling.className='error'" 
+                              onload="this.nextElementSibling.className='success'">
+                              <span>Carregando ${classId}...</span></div>`;
+                });
+            }
+            
+            out.innerHTML = html;
+        }
+        
+        function testClassSelection() {
+            const out = document.getElementById('class-output');
+            
+            try {
+                if (typeof CLASSES_DATA === 'undefined') {
+                    out.innerHTML = '<div class="error">❌ CLASSES_DATA não está definido!</div>';
+                    return;
+                }
+                
+                const classId = 'guerreiro';
+                const classData = CLASSES_DATA[classId];
+                
+                if (!classData) {
+                    out.innerHTML = '<div class="error">❌ Classe "guerreiro" não encontrada!</div>';
+                    return;
+                }
+                
+                console.log('Testando criação de player...');
+                
+                const testPlayer = new Player(
+                    'Teste',
+                    classId,
+                    classData.stats.hp,
+                    classData.stats.mp,
+                    classData.stats.atk,
+                    classData.stats.def,
+                    classData.stats.spd,
+                    classData.skills,
+                    classData.growthRate
+                );
+                
+                testPlayer.direction = 'down';
+                testPlayer.x = 0;
+                testPlayer.y = 0;
+                
+                out.innerHTML = `<div class="success">✅ Player criado com sucesso!</div>
+                                 <div>Nome: ${testPlayer.name}</div>
+                                 <div>Classe: ${testPlayer.classId}</div>
+                                 <div>HP: ${testPlayer.hp}/${testPlayer.maxHp}</div>
+                                 <div>MP: ${testPlayer.mp}/${testPlayer.maxMp}</div>
+                                 <div>Level: ${testPlayer.level}</div>`;
+                
+                console.log('Player de teste:', testPlayer);
+                
+            } catch (error) {
+                out.innerHTML = `<div class="error">❌ Erro: ${error.message}</div>`;
+                console.error(error);
+            }
+        }
+        
+        // Executar verificações ao carregar
+        window.onload = () => {
+            console.log('🚀 Debug iniciado');
+            checkScripts();
+        };
+    </script>
+</body>
+</html>

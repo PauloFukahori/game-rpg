@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste de Imagens - Pixel Quest</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 30px;
+            border-radius: 15px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #FFD700;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .section h2 {
+            color: #FFD700;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #FFD700;
+        }
+        
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 20px;
+        }
+        
+        .image-card {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid #FFD700;
+            border-radius: 10px;
+            padding: 10px;
+            text-align: center;
+        }
+        
+        .image-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: contain;
+            image-rendering: pixelated;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 5px;
+        }
+        
+        .image-card p {
+            margin-top: 10px;
+            font-size: 0.8rem;
+            word-break: break-word;
+        }
+        
+        .status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 5px;
+            margin-top: 5px;
+            font-size: 0.7rem;
+        }
+        
+        .status.success {
+            background: #4CAF50;
+        }
+        
+        .status.error {
+            background: #f44336;
+        }
+        
+        .summary {
+            background: rgba(255, 215, 0, 0.2);
+            border: 2px solid #FFD700;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .summary h3 {
+            color: #FFD700;
+            margin-bottom: 10px;
+        }
+        
+        .summary p {
+            font-size: 1.2rem;
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 Teste de Imagens - Pixel Quest</h1>
+        
+        <div class="summary">
+            <h3>Status do Carregamento</h3>
+            <p>Total de Imagens: <span id="total">0</span></p>
+            <p>Carregadas: <span id="loaded" style="color: #4CAF50;">0</span></p>
+            <p>Falhadas: <span id="failed" style="color: #f44336;">0</span></p>
+        </div>
+        
+        <!-- UI -->
+        <div class="section">
+            <h2>🖼️ Interface</h2>
+            <div class="image-grid">
+                <div class="image-card">
+                    <img src="img/ui/logo.png" alt="Logo" onload="markSuccess(this)" onerror="markError(this)">
+                    <p>logo.png</p>
+                    <span class="status">Carregando...</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Classes -->
+        <div class="section">
+            <h2>⚔️ Classes de Personagens</h2>
+            <div class="image-grid">
+                <div class="image-card">
+                    <img src="img/sprites/guerreiro-leao.png" alt="Guerreiro" onload="markSuccess(this)" onerror="markError(this)">
+                    <p>Guerreiro</p>
+                    <span class="status">Carregando...</span>
+                </div>
+                <div class="image-card">
+                    <img src="img/sprites/cacador-elemental.png" alt="Arqueiro" onload="markSuccess(this)" onerror="markError(this)">
+                    <p>Arqueiro</p>
+                    <span class="status">Carregando...</span>
+                </div>
+                <div class="image-card">
+                    <img src="img/sprites/ladino-ondas.png" alt="Ladino" onload="markSuccess(this)" onerror="markError(this)">
+                    <p>Ladino</p>
+                    <span class="status">Carregando...</span>
+                </div>
+                <div class="image-card">
+                    <img src="img/sprites/guardiao-rocha.png" alt="Clérigo" onload="markSuccess(this)" onerror="markError(this)">
+                    <p>Clérigo/Paladino</p>
+                    <span class="status">Carregando...</span>
+                </div>
+                <div class="image-card">
+                    <img src="img/sprites/mino-cristal.png" alt="Bárbaro" onload="markSuccess(this)" onerror="markError(this)">
+                    <p>Bárbaro</p>
+                    <span class="status">Carregando...</span>
+                </div>
+                <div class="image-card">
+                    <img src="img/sprites/mago-draconico.png" alt="Feiticeiro" onload="markSuccess(this)" onerror="markError(this)">
+                    <p>Feiticeiro/Necromante</p>
+                    <span class="status">Carregando...</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Inimigos -->
+        <div class="section">
+            <h2>👹 Inimigos</h2>
+            <div class="image-grid">
+                <div class="image-card">
+                    <img src="img/sprites/verme.png" alt="Slime" onload="markSuccess(this)" onerror="markError(this)">
+                    <p>Slime/Verme</p>
+                    <span class="status">Carregando...</span>
+                </div>
+                <div class="image-card">
+                    <img src="img/sprites/morcego.png" alt="Morcego" onload="markSuccess(this)" onerror="markError(this)">
+                    <p>Morcego/Lobo</p>
+                    <span class="status">Carregando...</span>
+                </div>
+                <div class="image-card">
+                    <img src="img/sprites/gargula.png" alt="Gárgula" onload="markSuccess(this)" onerror="markError(this)">
+                    <p>Gárgula/Goblin</p>
+                    <span class="status">Carregando...</span>
+                </div>
+                <div class="image-card">
+                    <img src="img/sprites/harpia.png" alt="Harpia" onload="markSuccess(this)" onerror="markError(this)">
+                    <p>Harpia</p>
+                    <span class="status">Carregando...</span>
+                </div>
+                <div class="image-card">
+                    <img src="img/sprites/sereia.png" alt="Sereia" onload="markSuccess(this)" onerror="markError(this)">
+                    <p>Sereia</p>
+                    <span class="status">Carregando...</span>
+                </div>
+                <div class="image-card">
+                    <img src="img/sprites/piranha.png" alt="Piranha" onload="markSuccess(this)" onerror="markError(this)">
+                    <p>Piranha</p>
+                    <span class="status">Carregando...</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bosses -->
+        <div class="section">
+            <h2>👑 Bosses</h2>
+            <div class="image-grid">
+                <div class="image-card">
+                    <img src="img/sprites/golem-cristal.png" alt="Golem" onload="markSuccess(this)" onerror="markError(this)">
+                    <p>Golem Ancião</p>
+                    <span class="status">Carregando...</span>
+                </div>
+                <div class="image-card">
+                    <img src="img/sprites/dragao-fantasma.png" alt="Dragão" onload="markSuccess(this)" onerror="markError(this)">
+                    <p>Dragão Sombrio</p>
+                    <span class="status">Carregando...</span>
+                </div>
+                <div class="image-card">
+                    <img src="img/sprites/elemental-ar.png" alt="Elemental" onload="markSuccess(this)" onerror="markError(this)">
+                    <p>Elemental do Ar</p>
+                    <span class="status">Carregando...</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Cenários -->
+        <div class="section">
+            <h2>🌄 Cenários de Batalha</h2>
+            <div class="image-grid">
+                <div class="image-card">
+                    <img src="img/tiles/bg_earth.jpg" alt="Terra" onload="markSuccess(this)" onerror="markError(this)">
+                    <p>Terra/Floresta</p>
+                    <span class="status">Carregando...</span>
+                </div>
+                <div class="image-card">
+                    <img src="img/tiles/bg_water.jpg" alt="Água" onload="markSuccess(this)" onerror="markError(this)">
+                    <p>Água</p>
+                    <span class="status">Carregando...</span>
+                </div>
+                <div class="image-card">
+                    <img src="img/tiles/bg_fire.gif" alt="Fogo" onload="markSuccess(this)" onerror="markError(this)">
+                    <p>Fogo (GIF Animado!)</p>
+                    <span class="status">Carregando...</span>
+                </div>
+                <div class="image-card">
+                    <img src="img/tiles/bg_air.jpg" alt="Ar" onload="markSuccess(this)" onerror="markError(this)">
+                    <p>Ar/Céu</p>
+                    <span class="status">Carregando...</span>
+                </div>
+                <div class="image-card">
+                    <img src="img/tiles/bg_final.jpg" alt="Final" onload="markSuccess(this)" onerror="markError(this)">
+                    <p>Boss Final</p>
+                    <span class="status">Carregando...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let total = document.querySelectorAll('img').length;
+        let loaded = 0;
+        let failed = 0;
+        
+        document.getElementById('total').textContent = total;
+        
+        function markSuccess(img) {
+            loaded++;
+            document.getElementById('loaded').textContent = loaded;
+            const status = img.nextElementSibling.nextElementSibling;
+            status.textContent = '✓ OK';
+            status.className = 'status success';
+        }
+        
+        function markError(img) {
+            failed++;
+            document.getElementById('failed').textContent = failed;
+            const status = img.nextElementSibling.nextElementSibling;
+            status.textContent = '✗ Erro';
+            status.className = 'status error';
+            img.style.display = 'none';
+        }
+    </script>
+</body>
+</html>

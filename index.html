@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixel Quest - RPG Web Game</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+    <!-- TELA INICIAL -->
+    <div id="start-screen" class="screen active">
+        <div class="start-container">
+            <img src="img/ui/logo.png" alt="Pixel Quest Logo" class="game-logo" onerror="this.style.display='none'">
+            <h1 class="game-title">PIXEL QUEST</h1>
+            <p class="game-subtitle">Uma Aventura Épica</p>
+            <div class="start-buttons">
+                <button id="start-btn" class="main-btn">NOVO JOGO</button>
+                <button id="load-btn" class="main-btn" style="display: none;">CARREGAR JOGO</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TELA DE SELEÇÃO DE CLASSE -->
+    <div id="class-selection-screen" class="screen">
+        <div class="class-selection-container">
+            <h2>Escolha sua Classe</h2>
+            <div id="classes-container" class="classes-grid"></div>
+        </div>
+    </div>
+
+    <!-- TELA DO MAPA (EXPLORAÇÃO) -->
+    <div id="map-screen" class="screen">
+        <div class="map-container">
+            <!-- HUD Superior -->
+            <div class="hud-top">
+                <div class="hud-player-info">
+                    <span id="hud-level">Lv: 1</span>
+                    <span id="hud-hp">HP: 100/100</span>
+                    <span id="hud-mp">MP: 40/40</span>
+                </div>
+                <div class="hud-resources">
+                    <span id="hud-gold">Gold: 100</span>
+                    <span id="hud-xp">XP: 0/100</span>
+                </div>
+            </div>
+
+            <!-- Canvas do Mapa -->
+            <canvas id="game-canvas"></canvas>
+
+            <!-- HUD Inferior (Controles) -->
+            <div class="hud-bottom">
+                <div class="controls-hint">
+                    <p>WASD/Setas: Mover | ESPAÇO: Interagir | I: Inventário | ESC: Menu</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TELA DE BATALHA -->
+    <div id="battle-screen" class="screen">
+        <div class="battle-container">
+            <!-- Área de sprites -->
+            <div class="battle-arena">
+                <div class="enemy-side">
+                    <div class="enemy-info">
+                        <span id="enemy-name" class="entity-name">Inimigo</span>
+                        <div class="stat-bar">
+                            <div class="bar-label">HP</div>
+                            <div class="bar-container">
+                                <div id="enemy-hp-bar" class="bar-fill"></div>
+                            </div>
+                            <span id="enemy-hp-text" class="bar-text">0/0</span>
+                        </div>
+                    </div>
+                    <div id="enemy-sprite" class="battle-sprite"></div>
+                </div>
+
+                <div class="player-side">
+                    <div id="player-sprite" class="battle-sprite"></div>
+                    <div class="player-info">
+                        <div class="player-header">
+                            <span id="player-name" class="entity-name">Player</span>
+                            <span id="player-level" class="entity-level">Lv.1</span>
+                        </div>
+                        <div class="stat-bar">
+                            <div class="bar-label">HP</div>
+                            <div class="bar-container">
+                                <div id="player-hp-bar" class="bar-fill"></div>
+                            </div>
+                            <span id="player-hp-text" class="bar-text">0/0</span>
+                        </div>
+                        <div class="stat-bar">
+                            <div class="bar-label">MP</div>
+                            <div class="bar-container">
+                                <div id="player-mp-bar" class="bar-fill mp-bar"></div>
+                            </div>
+                            <span id="player-mp-text" class="bar-text">0/0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Log de batalha -->
+            <div id="battle-log" class="battle-log"></div>
+
+            <!-- Ações e Skills -->
+            <div class="battle-ui">
+                <div id="actions-container" class="actions-container"></div>
+                <div id="skills-container" class="skills-container"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TELA DE MENU/PAUSA -->
+    <div id="menu-screen" class="screen overlay">
+        <div class="menu-modal">
+            <h2>Menu</h2>
+            <div id="pause-menu-container"></div>
+        </div>
+    </div>
+
+    <!-- TELA DE INVENTÁRIO -->
+    <div id="inventory-screen" class="screen overlay">
+        <div class="inventory-modal">
+            <h2>Inventário</h2>
+            <div class="inventory-content">
+                <div id="equipment-container" class="equipment-section"></div>
+                <div id="inventory-container" class="inventory-section"></div>
+            </div>
+            <button id="inventory-close-btn" class="main-btn">Fechar</button>
+        </div>
+    </div>
+
+    <!-- TELA DE LOJA -->
+    <div id="shop-screen" class="screen overlay">
+        <div class="shop-modal">
+            <h2>Loja</h2>
+            <div id="shop-gold" class="shop-gold">Seu Gold: 0</div>
+            <div id="shop-container" class="shop-items"></div>
+            <button id="shop-close-btn" class="main-btn">Fechar</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <!-- Data -->
+    <script src="data/image_mapping.js"></script>
+    <script src="data/skills.js"></script>
+    <script src="data/classes_data.js"></script>
+    <script src="data/mobs_data.js"></script>
+    <script src="data/items_data.js"></script>
+    <script src="data/maps_data.js"></script>
+    
+    <!-- Utils -->
+    <script src="utils/helpers.js"></script>
+    
+    <!-- Classes -->
+    <script src="js/classes.js"></script>
+    
+    <!-- Game Systems -->
+    <script src="js/game_loop.js"></script>
+    <script src="js/battle_renderer.js"></script>
+    <script src="js/battle_system.js"></script>
+    <script src="js/ui.js"></script>
+    
+    <!-- Main -->
+    <script src="js/main.js"></script>
+</body>
+</html>
